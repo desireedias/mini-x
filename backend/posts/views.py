@@ -13,13 +13,14 @@ from .serializers import PostSerializer
 from django.db.models import Q
 from rest_framework import generics, permissions
 
+
 class PostListCreateView(generics.ListCreateAPIView):
     serializer_class = PostSerializer
     # 1. Exige autenticação obrigatória para que request.user nunca venha como AnonymousUser no Feed
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        queryset = Post.objects.filter(parent__isnull=True).select_related('author')
+        queryset = Post.objects.filter(parent__isnull=True).select_related("author")
         user = self.request.user
         user_id = str(user.id)
 
@@ -27,7 +28,7 @@ class PostListCreateView(generics.ListCreateAPIView):
         with connection.cursor() as cursor:
             cursor.execute(
                 "SELECT to_user_id FROM users_user_following WHERE from_user_id = %s",
-                [user_id]
+                [user_id],
             )
             following_ids = [row[0] for row in cursor.fetchall()]
 
@@ -39,11 +40,12 @@ class PostListCreateView(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
+
     serializer_class = PostSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
-        queryset = Post.objects.filter(parent__isnull=True).select_related('author')
+        queryset = Post.objects.filter(parent__isnull=True).select_related("author")
         user = self.request.user
 
         if user.is_authenticated:
@@ -51,7 +53,7 @@ class PostListCreateView(generics.ListCreateAPIView):
             with connection.cursor() as cursor:
                 cursor.execute(
                     "SELECT to_user_id FROM users_user_following WHERE from_user_id = %s",
-                    [str(user.id)]
+                    [str(user.id)],
                 )
                 following_ids = [row[0] for row in cursor.fetchall()]
 
@@ -66,6 +68,7 @@ class PostListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
 
+
 class PostDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
@@ -75,11 +78,13 @@ class PostDetailView(generics.RetrieveUpdateDestroyAPIView):
         instance = self.get_object()
         serializer = self.get_serializer(instance)
 
-        replies = instance.replies.all().select_related('author')
-        replies_serializer = self.get_serializer(replies, many=True, context={'request': request})
+        replies = instance.replies.all().select_related("author")
+        replies_serializer = self.get_serializer(
+            replies, many=True, context={"request": request}
+        )
 
         data = serializer.data
-        data['replies'] = replies_serializer.data
+        data["replies"] = replies_serializer.data
         return Response(data)
 
 
@@ -96,7 +101,7 @@ class PostLikeToggleView(APIView):
         else:
             post.likes.add(user)
             liked = True
-        return Response({
-            "is_liked": liked,
-            "likes_count": post.likes.count()
-        },status=status.HTTP_200_OK)
+        return Response(
+            {"is_liked": liked, "likes_count": post.likes.count()},
+            status=status.HTTP_200_OK,
+        )
