@@ -3,13 +3,16 @@ from rest_framework.test import APIClient
 
 from posts.tests.factories import UserFactory
 
+
 @pytest.fixture
 def api_client():
     return APIClient()
 
+
 @pytest.fixture
 def user(db):
     return UserFactory()
+
 
 @pytest.fixture
 def authenticated_client(api_client, user):

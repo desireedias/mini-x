@@ -11,14 +11,12 @@ User = get_user_model()
 class BetterAuthAuthentication(BaseAuthentication):
     def authenticate(self, request):
         auth_header = request.META.get("HTTP_AUTHORIZATION")
-        print(">>> HEADER RECEBIDO NO DJANGO:", auth_header)
-
         if not auth_header or not auth_header.startswith("Bearer "):
             return None
 
         token = auth_header.split(" ")[1]
 
-        if not token or token == "null" or token == "undefined":
+        if not token or token in {"null", "undefined"}:
             return None
 
         with connection.cursor() as cursor:
@@ -45,4 +43,4 @@ class BetterAuthAuthentication(BaseAuthentication):
         except User.DoesNotExist:
             raise AuthenticationFailed("Usuário não encontrado.")
 
-        return (user, None)
+        return user, None

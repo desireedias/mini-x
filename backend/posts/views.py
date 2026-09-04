@@ -1,66 +1,37 @@
 from django.db import connection
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404
 from rest_framework import generics, permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from django.shortcuts import get_object_or_404
 
-from .permissions import IsAuthorOrReadOnly
 from .models import Post
+from .permissions import IsAuthorOrReadOnly
 from .serializers import PostSerializer
 
 
-from django.db.models import Q
-from rest_framework import generics, permissions
-
-
 class PostListCreateView(generics.ListCreateAPIView):
-    serializer_class = PostSerializer
-    # 1. Exige autenticação obrigatória para que request.user nunca venha como AnonymousUser no Feed
-    permission_classes = [permissions.IsAuthenticated]
-
-    def get_queryset(self):
-        queryset = Post.objects.filter(parent__isnull=True).select_related("author")
-        user = self.request.user
-        user_id = str(user.id)
-
-        # 2. Busca os IDs de quem o usuário logado segue via SQL direto
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "SELECT to_user_id FROM users_user_following WHERE from_user_id = %s",
-                [user_id],
-            )
-            following_ids = [row[0] for row in cursor.fetchall()]
-
-        # 3. Adiciona o próprio usuário à lista de permissão de visualização
-        allowed_ids = following_ids + [user_id]
-
-        # 4. Filtra garantindo que só os autores seguidos (ou o próprio usuário) retornem
-        return queryset.filter(author__id__in=allowed_ids)
-
-    def perform_create(self, serializer):
-        serializer.save(author=self.request.user)
-
     serializer_class = PostSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
         queryset = Post.objects.filter(parent__isnull=True).select_related("author")
+
         user = self.request.user
 
         if user.is_authenticated:
-            # Busca os IDs de quem o usuário atual segue
             with connection.cursor() as cursor:
                 cursor.execute(
-                    "SELECT to_user_id FROM users_user_following WHERE from_user_id = %s",
+                    """
+                    SELECT to_user_id
+                    FROM users_user_following
+                    WHERE from_user_id = %s
+                    """,
                     [str(user.id)],
                 )
                 following_ids = [row[0] for row in cursor.fetchall()]
 
-            # Inclui o ID do próprio usuário no filtro
             following_ids.append(str(user.id))
 
-            # Filtra os posts apenas dessa lista de usuários
             return queryset.filter(author_id__in=following_ids)
 
         return queryset
@@ -89,7 +60,7 @@ class PostDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class PostLikeToggleView(APIView):
-    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+    permission_classes = [permissions.IsAuthenticatedO]
 
     def post(self, request, pk):
         post = get_object_or_404(Post, pk=pk)
