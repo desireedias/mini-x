@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { jwt, username } from "better-auth/plugins";
+import { jwt } from "better-auth/plugins";
 import { Pool } from "pg";
 
 export const auth = betterAuth({

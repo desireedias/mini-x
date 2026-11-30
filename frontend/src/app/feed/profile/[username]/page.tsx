@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { User } from "lucide-react";
+import { use,useEffect, useState } from "react";
+
+import { FollowersModal } from "@/app/feed/_components/followers-modal"; // 👈 Importação
+import { PostData,PostItem } from "@/app/feed/_components/post-item";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { authClient } from "@/lib/auth-client";
-import { PostItem, PostData } from "@/app/feed/_components/post-item";
-import { FollowersModal } from "@/app/feed/_components/followers-modal"; // 👈 Importação
-import { User } from "lucide-react";
 import { API_URL } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 
 interface UserProfile {
   id: string;

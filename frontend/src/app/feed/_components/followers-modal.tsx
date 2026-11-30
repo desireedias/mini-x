@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
 import { API_URL } from "@/lib/api";
 
 interface UserListItem {

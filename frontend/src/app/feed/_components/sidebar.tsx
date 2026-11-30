@@ -1,10 +1,12 @@
 "use client";
 
+import { Bell,Home, User } from "lucide-react";
 import Link from "next/link";
-import { Home, User, Bell } from "lucide-react";
-import SignOutButton from "./sign-out-button";
 import { useEffect, useState } from "react";
+
 import { authClient } from "@/lib/auth-client";
+
+import SignOutButton from "./sign-out-button";
 
 export const Sidebar = () => {
   const [username, setUsername] = useState<string | null>(null);

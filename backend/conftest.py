@@ -1,5 +1,4 @@
 import pytest
-
 from django.db import connections
 from django.db.models.signals import pre_migrate
 from rest_framework.test import APIClient

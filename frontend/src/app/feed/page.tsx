@@ -1,7 +1,9 @@
 import { cookies } from "next/headers";
-import { PostBox } from "./_components/post-box";
-import { FeedList } from "./_components/feed-list";
+
 import { API_URL } from "@/lib/api";
+
+import { FeedList } from "./_components/feed-list";
+import { PostBox } from "./_components/post-box";
 
 async function getPosts() {
   try {
