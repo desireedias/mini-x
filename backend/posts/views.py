@@ -60,7 +60,7 @@ class PostDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class PostLikeToggleView(APIView):
-    permission_classes = [permissions.IsAuthenticatedO]
+    permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, pk):
         post = get_object_or_404(Post, pk=pk)

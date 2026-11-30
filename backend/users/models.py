@@ -1,5 +1,6 @@
+from django.contrib.auth.hashers import check_password
 from django.contrib.auth.models import AbstractBaseUser
-from django.db import models
+from django.db import connection, models
 
 
 class User(AbstractBaseUser):
@@ -35,6 +36,23 @@ class User(AbstractBaseUser):
     class Meta:
         db_table = "user"
         managed = False
+
+    def check_password(self, raw_password):
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT password
+                FROM account
+                WHERE "userId" = %s AND "providerId" = %s
+                """,
+                [self.id, "credential"],
+            )
+            row = cursor.fetchone()
+
+        if not row or not row[0]:
+            return False
+
+        return check_password(raw_password, row[0])
 
     def __str__(self):
         return f"@{self.username}"

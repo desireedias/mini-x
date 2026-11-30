@@ -9,6 +9,9 @@ User = get_user_model()
 
 
 class BetterAuthAuthentication(BaseAuthentication):
+    def authenticate_header(self, request):
+        return "Bearer"
+
     def authenticate(self, request):
         auth_header = request.META.get("HTTP_AUTHORIZATION")
         if not auth_header or not auth_header.startswith("Bearer "):
