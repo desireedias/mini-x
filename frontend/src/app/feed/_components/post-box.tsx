@@ -24,7 +24,6 @@ export const PostBox = () => {
     try {
       setIsSubmitting(true);
 
-      // Obtém os dados de sessão atualizados
       const sessionData = await authClient.getSession();
       const token = sessionData?.data?.session?.token;
 
@@ -65,6 +64,7 @@ export const PostBox = () => {
         </AvatarFallback>
       </Avatar>
       <textarea
+        aria-label="Escreve sua resposta"
         value={content}
         onChange={(e) => setContent(e.target.value)}
         placeholder="O que está acontecendo?"

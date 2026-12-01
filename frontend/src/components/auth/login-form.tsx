@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { signIn } from "@/lib/auth-client";
 
 const loginSchema = z.object({
-  email: z.string().email("Insira um e-mail válido"),
+  email: z.email("Insira um e-mail válido"),
   password: z.string().min(6, "A senha deve ter no mínimo 6 caracteres"),
 });
 
@@ -37,7 +37,7 @@ export function LoginForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof loginSchema>) {
+  async function onSubmit(values: LoginFormValues) {
     await signIn.email(
       {
         email: values.email,
@@ -137,7 +137,4 @@ export function LoginForm() {
       </Form>
     </div>
   );
-}
-function userRouter() {
-  throw new Error("Function not implemented.");
 }
