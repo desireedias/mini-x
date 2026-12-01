@@ -3,6 +3,7 @@
 import { User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export const PostBox = () => {
 
       if (!token) {
         console.error("Usuário não autenticado");
+        toast.error("Usuário não autenticado");
         return;
       }
 
@@ -47,9 +49,11 @@ export const PostBox = () => {
       } else {
         const errorData = await response.json().catch(() => null);
         console.error("Erro da API Django:", response.status, errorData);
+        toast.error("Erro ao criar Post")
       }
     } catch (error) {
       console.error("Erro ao criar post:", error);
+      toast.error("Erro ao criar Post");
     } finally {
       setIsSubmitting(false);
     }
@@ -58,7 +62,7 @@ export const PostBox = () => {
   return (
     <form onSubmit={handleSubmit} className="border-b pb-4 space-y-3">
       <Avatar className="w-15 h-15   mt-1">
-        <AvatarImage src={user?.image || ""} alt={user?.name || "User"} />
+        <AvatarImage src={user?.avatar || ""} alt={user?.name || "User"} />
         <AvatarFallback className="bg-neutral-200 dark:bg-neutral-800 text-neutral-500">
           <User className="w-10 h-10" />
         </AvatarFallback>

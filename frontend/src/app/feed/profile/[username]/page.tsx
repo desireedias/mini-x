@@ -1,10 +1,11 @@
 "use client";
 
 import { User } from "lucide-react";
-import { use,useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
+import { toast } from "sonner";
 
-import { FollowersModal } from "@/app/feed/_components/followers-modal"; // 👈 Importação
-import { PostData,PostItem } from "@/app/feed/_components/post-item";
+import { FollowersModal } from "@/app/feed/_components/followers-modal";
+import { PostData, PostItem } from "@/app/feed/_components/post-item";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,8 +55,6 @@ export default function ProfilePage({
       const session = await authClient.getSession();
       const token = session?.data?.session?.token;
 
-      console.log("DEBUG FRONT -> Token obtido da sessão:", token);
-
       const res = await fetch(`${API_URL}/api/users/${username}/`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
         cache: "no-store",
@@ -63,14 +62,6 @@ export default function ProfilePage({
 
       if (res.ok) {
         const data = await res.json();
-        console.log(
-          "DEBUG FRONT -> Dados do perfil recebidos do Django:",
-          data,
-        );
-        console.log(
-          "DEBUG FRONT -> data.is_following veio como:",
-          data.is_following,
-        );
 
         setProfile(data);
         setName(data.name || data.username);
@@ -82,6 +73,7 @@ export default function ProfilePage({
       }
     } catch (error) {
       console.error("Erro ao carregar perfil:", error);
+      toast.error("Erro de conexão. Tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -124,6 +116,7 @@ export default function ProfilePage({
       }
     } catch (error) {
       console.error("Erro ao alternar follow:", error);
+      toast.error("Erro ao alternar follow");
     }
   };
 
@@ -158,6 +151,7 @@ export default function ProfilePage({
       }
     } catch (error) {
       console.error("Erro ao salvar perfil:", error);
+      toast.error("Erro ao salvar perfil");
     } finally {
       setIsSaving(false);
     }

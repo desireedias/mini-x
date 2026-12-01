@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ export function SuggestedUsers() {
       }
     } catch (error) {
       console.error("Erro ao buscar sugestões:", error);
+      toast.error("Erro ao buscar sugestões");
     }
   };
 

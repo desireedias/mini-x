@@ -3,6 +3,7 @@
 import { ArrowLeft, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { PostData, PostItem } from "@/app/feed/_components/post-item";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -37,6 +38,7 @@ export default function PostDetailPage({
       }
     } catch (error) {
       console.error("Erro ao carregar detalhes do post:", error);
+      toast.error("Erro ao carregar detalhes do post");
     } finally {
       setLoading(false);
     }
@@ -72,6 +74,7 @@ export default function PostDetailPage({
       }
     } catch (error) {
       console.error("Erro ao enviar resposta:", error);
+      toast.error("Erro ao enviar resposta");
     } finally {
       setIsSubmitting(false);
     }
