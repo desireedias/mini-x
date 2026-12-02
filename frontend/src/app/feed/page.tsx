@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { toast } from "sonner";
+import { unstable_rethrow } from "next/navigation";
 
 import { API_URL } from "@/lib/api";
 
@@ -31,8 +31,8 @@ async function getPosts() {
     if (!res.ok) return [];
     return res.json();
   } catch (error) {
+    unstable_rethrow(error);
     console.error("Erro ao carregar posts no Server Component:", error);
-    toast.error("Erro ao carregar posts");
     return [];
   }
 }
