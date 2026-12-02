@@ -1,11 +1,13 @@
 "use client";
 
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import * as z from "zod";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Form,
   FormControl,
@@ -14,13 +16,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import { signIn } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
-import { toast } from "sonner";
 
 const loginSchema = z.object({
-  email: z.string().email("Insira um e-mail válido"),
+  email: z.email("Insira um e-mail válido"),
   password: z.string().min(6, "A senha deve ter no mínimo 6 caracteres"),
 });
 
@@ -37,7 +37,7 @@ export function LoginForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof loginSchema>) {
+  async function onSubmit(values: LoginFormValues) {
     await signIn.email(
       {
         email: values.email,
@@ -137,7 +137,4 @@ export function LoginForm() {
       </Form>
     </div>
   );
-}
-function userRouter() {
-  throw new Error("Function not implemented.");
 }

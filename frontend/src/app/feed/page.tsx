@@ -1,7 +1,10 @@
 import { cookies } from "next/headers";
-import { PostBox } from "./_components/post-box";
-import { FeedList } from "./_components/feed-list";
+import { unstable_rethrow } from "next/navigation";
+
 import { API_URL } from "@/lib/api";
+
+import { FeedList } from "./_components/feed-list";
+import { PostBox } from "./_components/post-box";
 
 async function getPosts() {
   try {
@@ -28,6 +31,7 @@ async function getPosts() {
     if (!res.ok) return [];
     return res.json();
   } catch (error) {
+    unstable_rethrow(error);
     console.error("Erro ao carregar posts no Server Component:", error);
     return [];
   }

@@ -1,6 +1,6 @@
 import pytest
 
-from users.serializers import UserRegisterSerializer, UserProfileSerializer
+from users.serializers import UserProfileSerializer, UserRegisterSerializer
 from users.tests.factories import UserFactory
 
 

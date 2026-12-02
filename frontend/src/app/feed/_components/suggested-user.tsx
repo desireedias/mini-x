@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
 import { API_URL } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 
 interface SuggestedUser {
   id: string;
@@ -32,6 +34,7 @@ export function SuggestedUsers() {
       }
     } catch (error) {
       console.error("Erro ao buscar sugestões:", error);
+      toast.error("Erro ao buscar sugestões");
     }
   };
 

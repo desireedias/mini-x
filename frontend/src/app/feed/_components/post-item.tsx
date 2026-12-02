@@ -1,11 +1,13 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { API_URL } from "@/lib/api";
-import { authClient } from "@/lib/auth-client";
 import { Heart, MessageCircle, Trash2, User } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { API_URL } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 
 export interface PostData {
   id: number;
@@ -37,12 +39,6 @@ export const PostItem = ({ post }: { post: PostData }) => {
     }
     fetchUser();
   }, []);
-
-  console.log({
-    postAuthor: post.author.username,
-    currentUsername: currentUsername,
-    isAuthor: currentUsername === post.author.username,
-  });
 
   const handleToggleLike = async () => {
     const previousLiked = isLiked;
@@ -102,6 +98,7 @@ export const PostItem = ({ post }: { post: PostData }) => {
       }
     } catch (error) {
       console.error("Erro na requisição de exclusão:", error);
+      toast.error("Erro ao excluir o post");
     }
   };
 

@@ -1,8 +1,18 @@
 import { betterAuth } from "better-auth";
-import { jwt, username } from "better-auth/plugins";
+import { jwt } from "better-auth/plugins";
 import { Pool } from "pg";
 
+const vercelHosts = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+].filter((h): h is string => Boolean(h));
+
 export const auth = betterAuth({
+  baseURL: {
+    allowedHosts: ["localhost:3000", ...vercelHosts],
+    protocol: process.env.NODE_ENV === "development" ? "http" : "https",
+  },
   database: new Pool({
     connectionString: process.env.DATABASE_URL,
   }),
@@ -35,11 +45,5 @@ export const auth = betterAuth({
         expirationTime: "7d",
       },
     }),
-  ],
-  trustedOrigins: [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "https://mini-x-963l.onrender.com",
-    process.env.NEXT_PUBLIC_APP_URL || "",
   ],
 });

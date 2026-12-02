@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, User } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useRouter } from "next/navigation";
+import { use, useEffect, useState } from "react";
+import { toast } from "sonner";
+
+import { PostData, PostItem } from "@/app/feed/_components/post-item";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { authClient } from "@/lib/auth-client";
-import { PostItem, PostData } from "@/app/feed/_components/post-item";
 import { API_URL } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 
 interface PostDetail extends PostData {
   replies: PostData[];
@@ -36,6 +38,7 @@ export default function PostDetailPage({
       }
     } catch (error) {
       console.error("Erro ao carregar detalhes do post:", error);
+      toast.error("Erro ao carregar detalhes do post");
     } finally {
       setLoading(false);
     }
@@ -71,6 +74,7 @@ export default function PostDetailPage({
       }
     } catch (error) {
       console.error("Erro ao enviar resposta:", error);
+      toast.error("Erro ao enviar resposta");
     } finally {
       setIsSubmitting(false);
     }

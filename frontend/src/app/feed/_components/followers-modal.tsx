@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
 import { API_URL } from "@/lib/api";
 
 interface UserListItem {
@@ -44,6 +46,7 @@ export function FollowersModal({
         }
       } catch (error) {
         console.error(`Erro ao buscar ${type}:`, error);
+        toast.error(`Erro ao buscar ${type}`);
       } finally {
         setLoading(false);
       }

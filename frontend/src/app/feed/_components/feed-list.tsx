@@ -1,4 +1,4 @@
-import { PostItem, PostData } from "./post-item";
+import { PostData,PostItem } from "./post-item";
 
 interface FeedListProps {
   posts: PostData[];

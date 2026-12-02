@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User } from "lucide-react";
-import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { API_URL } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 
 export const PostBox = () => {
   const [content, setContent] = useState("");
@@ -23,12 +25,12 @@ export const PostBox = () => {
     try {
       setIsSubmitting(true);
 
-      // Obtém os dados de sessão atualizados
       const sessionData = await authClient.getSession();
       const token = sessionData?.data?.session?.token;
 
       if (!token) {
         console.error("Usuário não autenticado");
+        toast.error("Usuário não autenticado");
         return;
       }
 
@@ -47,9 +49,11 @@ export const PostBox = () => {
       } else {
         const errorData = await response.json().catch(() => null);
         console.error("Erro da API Django:", response.status, errorData);
+        toast.error("Erro ao criar Post")
       }
     } catch (error) {
       console.error("Erro ao criar post:", error);
+      toast.error("Erro ao criar Post");
     } finally {
       setIsSubmitting(false);
     }
@@ -58,12 +62,13 @@ export const PostBox = () => {
   return (
     <form onSubmit={handleSubmit} className="border-b pb-4 space-y-3">
       <Avatar className="w-15 h-15   mt-1">
-        <AvatarImage src={user?.image || ""} alt={user?.name || "User"} />
+        <AvatarImage src={user?.avatar || ""} alt={user?.name || "User"} />
         <AvatarFallback className="bg-neutral-200 dark:bg-neutral-800 text-neutral-500">
           <User className="w-10 h-10" />
         </AvatarFallback>
       </Avatar>
       <textarea
+        aria-label="Escreve sua resposta"
         value={content}
         onChange={(e) => setContent(e.target.value)}
         placeholder="O que está acontecendo?"

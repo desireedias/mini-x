@@ -1,6 +1,6 @@
 import pytest
-from rest_framework.test import APIRequestFactory
 from django.contrib.auth.models import AnonymousUser
+from rest_framework.test import APIRequestFactory
 
 from posts.serializers import PostSerializer
 from posts.tests.factories import PostFactory, UserFactory
@@ -66,6 +66,7 @@ def test_post_serializer_returns_is_liked():
     )
 
     assert serializer.data["is_liked"] is True
+
 
 @pytest.mark.django_db
 def test_post_serializer_returns_is_liked_false_for_anonymous_user():
